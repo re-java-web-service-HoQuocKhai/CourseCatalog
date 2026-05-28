@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "d7083e1a-a60a-4270-8a44-593ddf34aedd",
+    "name": "CourseCatalog",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53552436",
+    "_collection_link": "https://go.postman.co/collection/53552436-d7083e1a-a60a-4270-8a44-593ddf34aedd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "FR-01 GET danh sách khóa học",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        },
+        "description": "Lấy danh sách khóa học. Hỗ trợ phân trang và sắp xếp qua query params (page, size, sort). Kỳ vọng: 200 OK trả về danh sách khóa học bọc trong đối tượng JSON có các trường phân trang (content, pageable, totalElements, ...)."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-02 GET chi tiết khóa học",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        },
+        "description": "Xem chi tiết một khóa học theo id. Thay 1 bằng id thực. Kỳ vọng: 200 OK kèm thông tin khóa học."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-03 POST tạo khóa học mới",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Java Web Service\",\n  \"description\": \"Lập trình web với Spring Boot 3\",\n  \"price\": 500.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses"
+          ]
+        },
+        "description": "Thêm mới một khóa học. Kỳ vọng: 201 Created trả về Course chứa id vừa tạo, imageUrl là null."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-04 PUT cập nhật toàn bộ khóa học",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Java Web Service Nâng Cao\",\n  \"description\": \"Lập trình web với Spring Boot 3 (Updated)\",\n  \"price\": 600.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        },
+        "description": "Cập nhật toàn bộ thông tin khóa học theo id. Thay 1 bằng id thực. Kỳ vọng: 200 OK với thông tin đã được update."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-05 PATCH cập nhật một phần khóa học",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 450.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        },
+        "description": "Cập nhật một phần thông tin khóa học. Chỉ gửi các trường cần đổi. Kỳ vọng: 200 OK, các trường khác giữ nguyên."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-06 DELETE xóa khóa học",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1"
+          ]
+        },
+        "description": "Xóa khóa học theo id. Kỳ vọng: 204 No Content. Nếu khóa học có ảnh, file ảnh vật lý cũng bị xóa. Gọi GET chi tiết sau đó sẽ trả 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-07 POST upload ảnh khóa học",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "file",
+              "key": "file",
+              "value": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1/image",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1",
+            "image"
+          ]
+        },
+        "description": "Upload ảnh cho khóa học. Body dạng form-data với key 'file' kiểu File. Chọn file ảnh .jpg hoặc .png từ máy. Kỳ vọng: 200 OK kèm JSON hiển thị imageUrl đã được gán (vd: /uploads/abcd-1234.png)."
+      },
+      "response": []
+    },
+    {
+      "name": "FR-08 DELETE xóa ảnh khóa học",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/courses/1/image",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "courses",
+            "1",
+            "image"
+          ]
+        },
+        "description": "Xóa ảnh của một khóa học. Kỳ vọng: 204 No Content. Sau đó GET chi tiết sẽ thấy imageUrl = null, file vật lý trong thư mục uploads/ cũng bị xóa."
+      },
+      "response": []
+    }
+  ]
+}
